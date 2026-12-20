@@ -1,0 +1,10 @@
+{
+  "name": "beatshot",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Beatshot: first-person rhythm roguelike shooter (feel-test demo)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.21.2" }
+}

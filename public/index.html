@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05030c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Beatshot v0.0.1</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{ "imports": { "three": "/vendor/three.module.js" } }</script>
+</head><body>
+<div id="app">
+  <canvas id="gl"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="topleft"><div id="wave">WAVE 1</div><div id="hpwrap"><div id="hp"></div><span id="hptext">100</span></div></div>
+    <div id="combo"><b id="combon">0</b><span>COMBO</span><div id="streak"></div></div>
+    <button id="pauseBtn" class="iconbtn" aria-label="Pause">❚❚</button>
+    <div id="cross"><div id="ring"></div><div id="dot"></div></div>
+    <div id="popups"></div>
+    <div id="guninfo">PISTOL</div>
+    <div id="dmgflash"></div>
+    <div id="stick"><div id="knob"></div></div>
+    <button id="fireBtn" class="tbtn big">FIRE</button>
+    <button id="jumpBtn" class="tbtn">JUMP</button>
+    <button id="dashBtn" class="tbtn">DASH</button>
+    <div id="banner"></div>
+  </div>
+
+  <div id="menu" class="screen">
+    <div class="panel">
+      <h1 class="title">BEAT<span>SHOT</span></h1>
+      <p class="sub">FEEL TEST DEMO · v0.0.1</p>
+      <button id="startBtn" class="btn primary">START</button>
+      <button id="menuSettingsBtn" class="btn">SETTINGS</button>
+      <button id="creditsBtn" class="btn">CREDITS</button>
+      <button id="fsBtn" class="btn small hidden">FULLSCREEN</button>
+      <p class="hint">Best in landscape · headphones recommended</p>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <div class="panel">
+      <h2>PAUSED</h2>
+      <button id="resumeBtn" class="btn primary">RESUME</button>
+      <button id="pauseSettingsBtn" class="btn">SETTINGS</button>
+      <button id="quitBtn" class="btn">QUIT TO MENU</button>
+    </div>
+  </div>
+
+  <div id="settings" class="screen hidden">
+    <div class="panel scroll">
+      <h2>SETTINGS</h2>
+      <div class="row"><label>Firing</label><div class="seg"><button data-fire="hold" class="segbtn">HOLD</button><button data-fire="tap" class="segbtn">TAP</button></div></div>
+      <div class="row"><label>Aim sensitivity <span id="sensVal"></span></label><input id="sens" type="range" min="0.3" max="2.5" step="0.1"></div>
+      <div class="row"><label>Graphics</label><div class="seg"><button data-q="low" class="segbtn">LOW</button><button data-q="med" class="segbtn">MED</button><button data-q="high" class="segbtn">HIGH</button></div></div>
+      <div class="row cal"><label>Beat calibration <span id="calVal"></span></label>
+        <button id="calBtn" class="btn small">TAP-ALONG CALIBRATE</button>
+        <div id="calBox" class="hidden"><p id="calMsg">Tap the pad in time with the beat, 8 times.</p><button id="calPad" class="btn primary">TAP</button><p id="calCount"></p></div>
+        <button id="calReset" class="btn small">RESET OFFSET</button>
+      </div>
+      <div class="row"><label>Beat window</label><span class="muted">±150 ms</span></div>
+      <button id="settingsBack" class="btn primary">BACK</button>
+    </div>
+  </div>
+
+  <div id="credits" class="screen hidden">
+    <div class="panel">
+      <h2>CREDITS</h2>
+      <p>BEATSHOT is an original game by Bradley Errock.</p>
+      <p>Music and sound: generated in-game, original, by Beatshot.</p>
+      <p>3D engine: three.js (MIT licence).</p>
+      <button id="creditsBack" class="btn primary">BACK</button>
+    </div>
+  </div>
+
+  <div id="over" class="screen hidden">
+    <div class="panel">
+      <h2 class="dead">GAME OVER</h2>
+      <p>Wave reached: <b id="overWave">1</b></p>
+      <p>Best combo: <b id="overCombo">0</b></p>
+      <p>On-beat accuracy: <b id="overAcc">0%</b></p>
+      <button id="retryBtn" class="btn primary">RETRY</button>
+      <button id="overMenuBtn" class="btn">MAIN MENU</button>
+    </div>
+  </div>
+
+  <div id="rotate" class="hidden"><div>↻ Rotate your phone to landscape</div></div>
+  <div id="update" class="hidden">Update available · <button id="reloadBtn">RELOAD</button></div>
+</div>
+<script type="module" src="/js/main.js"></script>
+</body></html>
