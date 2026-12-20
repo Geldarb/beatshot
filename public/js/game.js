@@ -147,7 +147,7 @@ export class Game {
       if (onBeat) this.ui.popup(origin.clone().add(dir.clone().multiplyScalar(6)), 'ON BEAT', 'crit');
     }
     if (ricochet && !hit) this.ui.popup(origin.clone().add(dir.clone().multiplyScalar(6)), 'RICOCHET', 'ric');
-    this.shotsLog.push({ ctxTime: +this.audio.now().toFixed(4), deltaMs: +info.deltaMs.toFixed(1), onBeat, beatNum: info.beatNum, hit: hitInfo, combo: this.combo, ricochet, streak: this.streak });
+    this.shotsLog.push({ ctxTime: +this.audio.now().toFixed(4), deltaMs: +info.deltaMs.toFixed(1), onBeat, beatNum: info.beatNum, hit: hitInfo, combo: this.combo, ricochet, streak: this.streak, bpm: info.bpm });
     if (this.shotsLog.length > 200) this.shotsLog.shift();
     this.ui.setCombo(this.combo, this.streak);
   }

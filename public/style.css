@@ -57,10 +57,19 @@ h2.dead { color: #ff3f6f; text-shadow: 0 0 10px #ff3f6f; }
 .segbtn { padding: 6px 12px; border-radius: 8px; border: 1px solid #556; background: rgba(255,255,255,.04); color: #aab; font-weight: 700; font-size: 12px; }
 .segbtn.on { border-color: #ff3fd0; color: #fff; background: rgba(255,63,208,.3); }
 input[type=range] { width: 160px; accent-color: #ff3fd0; touch-action: pan-x; }
-#calBox { width: 100%; text-align: center; }
+#calBox { width: 100%; text-align: center; padding-bottom: 6px; }
+#calCount { margin-bottom: 2px; }
 #calPad { width: 100%; padding: 12px; font-size: 18px; touch-action: none; }
-#settings .panel > .btn.primary { position: sticky; bottom: 0; margin-top: 14px; }
+
 .muted { color: #89a; }
 #rotate { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: #05030c; font-size: 20px; font-weight: 800; color: #3ff0ff; text-align: center; }
 #update { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 30; background: #1a0a30; border: 1px solid #ff3fd0; padding: 6px 12px; border-radius: 8px; font-size: 13px; }
 @media (max-height: 380px) { .btn { padding: 7px 14px; } .panel { gap: 6px; } #stick { width: 104px; height: 104px; } }
+@media (max-height: 430px) {
+  #settings .panel { gap: 3px; padding: 5px 18px; }
+  #settings .row { font-size: 12px; }
+  #settings h2 { margin: 0 0 2px; }
+  #settings .btn.small, #settings .segbtn { padding: 4px 10px; }
+  #calPad { padding: 4px; }
+  #calBox p { margin: 1px 0; }
+}

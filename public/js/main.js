@@ -239,14 +239,18 @@ requestAnimationFrame(frame);
 
 // debug hook for automated tests
 window.__beatshot = {
-  version: 'v0.0.1',
+  version: 'v0.0.2',
   get state() { return game.state; },
   debug: () => game.debug(),
   beatInfo: () => audio.getBeatInfo(),
   audioNow: () => audio.now(),
   scheduledBeats: () => audio.scheduledBeats.slice(),
   anchor: () => audio.anchorTime,
+  tempoLog: () => audio.tempoLog.slice(),
+  beatMap: () => audio.beats.slice(),
+  setCombo: (c) => { game.combo = c; audio.setIntensity(c); ui.setCombo(c, game.streak); },
   settings: () => ({ ...settings }),
+  clearEnemies: () => { for (const e of game.enemies) game.scene.remove(e.mesh.group); game.enemies = []; for (const p of game.projectiles) game.scene.remove(p.mesh); game.projectiles = []; game.toSpawn = []; },
   killPlayer: () => { game.player.hurtCd = 0; game.hurtPlayer(9999); },
   aimAt: (i = 0) => {
     const e = game.enemies[i]; if (!e) return false;

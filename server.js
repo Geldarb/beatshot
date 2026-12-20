@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
 });
 `;
 app.get('/healthz', (q, r) => r.send('ok'));
-app.get('/version', (q, r) => r.set('Cache-Control', 'no-store').json({ version: 'v0.0.1', build: BUILD }));
+app.get('/version', (q, r) => r.set('Cache-Control', 'no-store').json({ version: 'v0.0.2', build: BUILD }));
 app.get('/sw.js', (q, r) => r.set({ 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' }).send(SW));
 app.use((q, r, next) => (PUBLIC.has(q.path) ? next() : r.status(404).send('Not found')));
 app.use(express.static(ROOT, { index: 'index.html', setHeaders: (r, f) => { r.setHeader('Cache-Control', 'no-cache'); if (f.endsWith('.webmanifest')) r.setHeader('Content-Type', 'application/manifest+json'); } }));
