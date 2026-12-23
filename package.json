@@ -1,6 +1,6 @@
 {
   "name": "beatshot",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "private": true,
   "description": "Beatshot: first-person rhythm roguelike shooter (feel-test demo)",
   "main": "server.js",

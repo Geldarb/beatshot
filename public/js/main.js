@@ -239,7 +239,7 @@ requestAnimationFrame(frame);
 
 // debug hook for automated tests
 window.__beatshot = {
-  version: 'v0.0.2',
+  version: 'v0.0.3',
   get state() { return game.state; },
   debug: () => game.debug(),
   beatInfo: () => audio.getBeatInfo(),
