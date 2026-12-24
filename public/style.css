@@ -103,3 +103,7 @@ input[type=range] { width: 160px; accent-color: #ff3fd0; touch-action: pan-x; }
 h2.won { color: #5dff8a; text-shadow: 0 0 10px #5dff8a; }
 #overStats, #winStats { font-size: 13px; text-align: center; }
 .screen.choice { pointer-events: none; } .screen.choice .panel { pointer-events: auto; }
+
+/* v0.1.0: keep START RUN / BACK visible on short landscape screens */
+.sticky-actions { position: sticky; bottom: -12px; z-index: 2; display: flex; gap: 10px; justify-content: center; align-self: stretch; margin: 0 -22px -12px; padding: 8px 12px 10px; background: linear-gradient(rgba(8,4,22,0), rgba(8,4,22,.97) 30%); }
+.sticky-actions .btn { min-width: 150px; }
