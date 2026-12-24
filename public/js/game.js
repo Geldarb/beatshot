@@ -459,6 +459,7 @@ export class Game {
 
   damageEnemy(e, dmg, point, src) {
     if (!e.alive) return;
+    if (!Number.isFinite(dmg)) return;
     e.hp -= dmg; e.flash = 0.12;
     if (point) { const g = makeGlow(0xffffff, 1.2, 0.9); g.position.copy(point); this.scene.add(g); this.effects.push({ obj: g, life: 0.15, max: 0.15 }); }
     if (e.type === 'boss') {
@@ -777,7 +778,7 @@ export class Game {
       if (this.time >= ec.at) {
         for (const h of ec.hits) if (h.enemy.alive) {
           const canCrit = this.heroId === 'echo' && this.treeLvl('secondary', 1) && this.isOnBeat();
-          const dmg = Math.round(h.dmg * 0.6 * this.mods.dmg * (canCrit ? 2 : 1));
+          const dmg = Math.round(ec.dmg * 0.6 * this.mods.dmg * (canCrit ? 2 : 1));
           this.damageEnemy(h.enemy, dmg, h.point, 'echo');
           this.ui.popup(h.point, 'ECHO ' + dmg, 'crit');
         }

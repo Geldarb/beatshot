@@ -415,6 +415,7 @@ window.__beatshot = {
   game,
   setCombo: (c) => { game.combo = c; audio.setIntensity(c); ui.setCombo(c, game.streak); },
   settings: () => ({ ...settings }),
+  clearEnemies: () => { for (const e of game.enemies) if (e.type !== 'boss') game.scene.remove(e.mesh.group); game.enemies = game.enemies.filter(e => e.type === 'boss'); for (const p of game.projectiles) game.scene.remove(p.mesh); game.projectiles = []; game.toSpawn = []; },
   killPlayer: () => { game.player.hurtCd = 0; game.player.iframes = 0; game.player.shield = 0; game.hurtPlayer(9999); },
   aimAt: (i = 0, weak = true) => {
     const e = game.enemies.filter(x => x.alive)[i]; if (!e) return false;
