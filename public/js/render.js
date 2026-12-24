@@ -175,3 +175,101 @@ export function buildProjectile() {
   m.add(makeGlow(0xff3fd0, 1.4, 0.8));
   return m;
 }
+
+// --- v0.1 meshes ---
+function edged(geo, bodyMat, edgeMat, x, y, z) {
+  const m = new THREE.Mesh(geo, bodyMat); m.position.set(x, y, z);
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat); e.position.set(x, y, z);
+  return [m, e];
+}
+
+export function buildTank() {
+  const g = new THREE.Group();
+  const bodyMat = new THREE.MeshBasicMaterial({ color: 0x2a1230 });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0xffb347 });
+  g.add(...edged(new THREE.BoxGeometry(1.8, 1.6, 1.3), bodyMat, edgeMat, 0, 1.5, 0));
+  g.add(...edged(new THREE.BoxGeometry(0.8, 0.6, 0.8), bodyMat, edgeMat, 0, 2.6, 0));
+  const eye = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.12, 0.05), new THREE.MeshBasicMaterial({ color: 0xff3f6f })); eye.position.set(0, 2.65, 0.42); g.add(eye);
+  for (const s of [-1, 1]) {
+    g.add(...edged(new THREE.BoxGeometry(0.5, 1.0, 0.6), bodyMat, edgeMat, s * 0.7, 0.5, 0));
+    g.add(...edged(new THREE.BoxGeometry(0.45, 1.3, 0.5), bodyMat, edgeMat, s * 1.15, 1.5, 0.1));
+  }
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), new THREE.MeshBasicMaterial({ color: 0xff9a2a })); core.position.set(0, 1.6, 0.68); g.add(core);
+  const coreGlow = makeGlow(0xff8a1a, 1.8, 0.9); coreGlow.position.copy(core.position); g.add(coreGlow);
+  return { group: g, core, coreGlow, edgeMat, bodyMat, height: 3.0 };
+}
+
+// Bigger, brighter drone so distant shooters read clearly, with a floating marker above.
+export function buildShooter() {
+  const d = buildDrone();
+  d.group.scale.setScalar(1.35);
+  const marker = new THREE.Mesh(new THREE.OctahedronGeometry(0.22), new THREE.MeshBasicMaterial({ color: 0x3ff0ff }));
+  marker.position.y = 2.9; d.group.add(marker);
+  const mg = makeGlow(0x3ff0ff, 1.4, 0.8); mg.position.y = 2.9; d.group.add(mg);
+  d.core.scale.setScalar(1.3);
+  d.marker = marker;
+  return d;
+}
+
+export function buildBoss() {
+  const g = new THREE.Group();
+  const bodyMat = new THREE.MeshBasicMaterial({ color: 0x1a0f33 });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0xff3fd0 });
+  g.add(...edged(new THREE.BoxGeometry(3.6, 3.0, 2.2), bodyMat, edgeMat, 0, 3.6, 0));
+  g.add(...edged(new THREE.BoxGeometry(1.6, 1.2, 1.4), bodyMat, edgeMat, 0, 5.8, 0.2));
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0x3ff0ff });
+  const eye = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.22, 0.06), eyeMat); eye.position.set(0, 5.9, 0.92); g.add(eye);
+  const shoulders = [];
+  for (const s of [-1, 1]) {
+    g.add(...edged(new THREE.BoxGeometry(1.4, 1.3, 1.6), bodyMat, edgeMat, s * 2.6, 4.6, 0));
+    g.add(...edged(new THREE.BoxGeometry(0.9, 3.2, 1.0), bodyMat, edgeMat, s * 2.9, 2.4, 0.2));
+    g.add(...edged(new THREE.BoxGeometry(1.2, 2.2, 1.4), bodyMat, edgeMat, s * 1.1, 1.1, 0));
+    // shoulder weak spots (open on certain beats)
+    const c = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 10), new THREE.MeshBasicMaterial({ color: 0xff9a2a }));
+    c.position.set(s * 2.6, 4.6, 0.85); g.add(c);
+    const cg = makeGlow(0xff8a1a, 2.6, 0.9); cg.position.copy(c.position); g.add(cg);
+    shoulders.push({ core: c, glow: cg });
+  }
+  // chest core (always a weak spot)
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.6, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff9a2a }));
+  core.position.set(0, 3.7, 1.15); g.add(core);
+  const coreGlow = makeGlow(0xff8a1a, 3.4, 0.9); coreGlow.position.copy(core.position); g.add(coreGlow);
+  return { group: g, core, coreGlow, shoulders, edgeMat, bodyMat, eyeMat, height: 6.5 };
+}
+
+export function buildDoor(color) {
+  const g = new THREE.Group();
+  const frame = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.12, 8, 32), new THREE.MeshBasicMaterial({ color }));
+  frame.position.y = 1.9; g.add(frame);
+  const inner = new THREE.Mesh(new THREE.CircleGeometry(1.4, 32), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.28, side: THREE.DoubleSide }));
+  inner.position.y = 1.9; g.add(inner);
+  const glow = makeGlow(color, 5, 0.7); glow.position.y = 1.9; g.add(glow);
+  return g;
+}
+
+export function buildWall() {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(5, 3, 0.25), new THREE.MeshBasicMaterial({ color: 0x3ff0ff, transparent: true, opacity: 0.35 }));
+  m.position.y = 1.5;
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: 0x9ffcff })); e.position.y = 1.5;
+  const g = new THREE.Group(); g.add(m, e); return g;
+}
+
+export function buildGrenade() {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.25, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffb347 }));
+  m.add(makeGlow(0xffb347, 1.2, 0.9));
+  return m;
+}
+
+export function buildDecoy() {
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(new THREE.CapsuleGeometry ? new THREE.CapsuleGeometry(0.4, 1.0, 4, 8) : new THREE.CylinderGeometry(0.4, 0.4, 1.6, 8), new THREE.MeshBasicMaterial({ color: 0x3ff0ff, transparent: true, opacity: 0.45 }));
+  m.position.y = 1.0; g.add(m);
+  const gl = makeGlow(0x3ff0ff, 2.5, 0.6); gl.position.y = 1.0; g.add(gl);
+  return g;
+}
+
+export function buildRingFx(color) {
+  const m = new THREE.Mesh(new THREE.RingGeometry(0.8, 1.0, 40), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.05;
+  return m;
+}

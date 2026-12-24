@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Beatshot v0.0.3</title>
+<title>Beatshot v0.1.0</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -22,20 +22,28 @@
     <button id="pauseBtn" class="iconbtn" aria-label="Pause">❚❚</button>
     <div id="cross"><div id="ring"></div><div id="dot"></div></div>
     <div id="popups"></div>
-    <div id="guninfo">PISTOL</div>
+    <div id="guninfo">PULSE PISTOL</div>
+    <div id="buffs"></div>
+    <div id="bossbar" class="hidden"><span id="bossname">METRONOME MECH</span><div id="bosshpwrap"><div id="bosshp"></div></div></div>
+    <div id="shieldwrap" class="hidden"><div id="shield"></div></div>
     <div id="dmgflash"></div>
     <div id="stick"><div id="knob"></div></div>
     <button id="fireBtn" class="tbtn big">FIRE</button>
     <button id="jumpBtn" class="tbtn">JUMP</button>
     <button id="dashBtn" class="tbtn">DASH</button>
+    <button id="abilPBtn" class="tbtn abil">P</button>
+    <button id="abilSBtn" class="tbtn abil">S</button>
+    <button id="swapBtn" class="tbtn">SWAP</button>
     <div id="banner"></div>
   </div>
 
   <div id="menu" class="screen">
     <div class="panel">
       <h1 class="title">BEAT<span>SHOT</span></h1>
-      <p class="sub">FEEL TEST DEMO · v0.0.3</p>
+      <p class="sub">v0.1.0 · NEON RHYTHM ROGUELIKE</p>
       <button id="startBtn" class="btn primary">START</button>
+      <button id="heroesBtn" class="btn">HEROES &amp; TALENTS</button>
+      <button id="shopBtn" class="btn">BEAT CHIPS SHOP</button>
       <button id="menuSettingsBtn" class="btn">SETTINGS</button>
       <button id="creditsBtn" class="btn">CREDITS</button>
       <button id="fsBtn" class="btn small hidden">FULLSCREEN</button>
@@ -81,11 +89,52 @@
   <div id="over" class="screen hidden">
     <div class="panel">
       <h2 class="dead">GAME OVER</h2>
-      <p>Wave reached: <b id="overWave">1</b></p>
-      <p>Best combo: <b id="overCombo">0</b></p>
-      <p>On-beat accuracy: <b id="overAcc">0%</b></p>
+            <div id="overStats"></div>
       <button id="retryBtn" class="btn primary">RETRY</button>
       <button id="overMenuBtn" class="btn">MAIN MENU</button>
+    </div>
+  </div>
+  <div id="heroSel" class="screen hidden">
+    <div class="panel scroll wide">
+      <h2>CHOOSE YOUR HERO</h2>
+      <div class="muted" id="resCount"></div>
+      <div id="heroCards" class="cards"></div>
+      <div id="startGunRow" class="row"></div>
+      <button id="heroGoBtn" class="btn primary">START RUN</button>
+      <button id="heroBack" class="btn">BACK</button>
+    </div>
+  </div>
+
+  <div id="shop" class="screen hidden">
+    <div class="panel scroll wide">
+      <h2>BEAT CHIPS SHOP</h2>
+      <div class="muted" id="chipCount"></div>
+      <div id="shopList" class="list"></div>
+      <button id="shopBack" class="btn primary">BACK</button>
+    </div>
+  </div>
+
+  <div id="doors" class="screen hidden choice">
+    <div class="panel scroll wide">
+      <h2>ROOM CLEARED</h2>
+      <p class="muted">Pick your reward · or walk into a portal</p>
+      <div id="doorCards" class="cards"></div>
+    </div>
+  </div>
+
+  <div id="upgrade" class="screen hidden choice">
+    <div class="panel scroll wide">
+      <h2>CHOOSE AN UPGRADE</h2>
+      <div id="upCards" class="cards"></div>
+    </div>
+  </div>
+
+  <div id="win" class="screen hidden">
+    <div class="panel scroll">
+      <h2 class="won">VICTORY!</h2>
+      <div id="winStats"></div>
+      <button id="winRetryBtn" class="btn primary">PLAY AGAIN</button>
+      <button id="winMenuBtn" class="btn">MAIN MENU</button>
     </div>
   </div>
 

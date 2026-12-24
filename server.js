@@ -2,7 +2,7 @@
 // Beatshot static server. Network-free for now; co-op can be added later as a relay alongside this.
 const path = require('path'), fs = require('fs'), express = require('express');
 const app = express(), ROOT = path.join(__dirname, 'public');
-const ASSETS = ['/', '/index.html', '/style.css', '/js/main.js', '/js/settings.js', '/js/audio.js', '/js/input.js', '/js/render.js', '/js/game.js', '/vendor/three.module.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
+const ASSETS = ['/', '/index.html', '/style.css', '/js/main.js', '/js/settings.js', '/js/audio.js', '/js/input.js', '/js/render.js', '/js/game.js', '/js/content.js', '/js/meta.js', '/vendor/three.module.js', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 const PUBLIC = new Set(ASSETS);
 const BUILD = (process.env.RENDER_GIT_COMMIT || '').slice(0, 12) || 'dev';
 const SW = `// Beatshot service worker (build ${BUILD}). Network-first, cached copy as offline fallback.
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
 });
 `;
 app.get('/healthz', (q, r) => r.send('ok'));
-app.get('/version', (q, r) => r.set('Cache-Control', 'no-store').json({ version: 'v0.0.3', build: BUILD }));
+app.get('/version', (q, r) => r.set('Cache-Control', 'no-store').json({ version: 'v0.1.0', build: BUILD }));
 app.get('/sw.js', (q, r) => r.set({ 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' }).send(SW));
 app.use((q, r, next) => (PUBLIC.has(q.path) ? next() : r.status(404).send('Not found')));
 app.use(express.static(ROOT, { index: 'index.html', setHeaders: (r, f) => { r.setHeader('Cache-Control', 'no-cache'); if (f.endsWith('.webmanifest')) r.setHeader('Content-Type', 'application/manifest+json'); } }));
